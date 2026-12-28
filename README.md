@@ -28,13 +28,33 @@ Keys while it runs: `r` reloads the config, `c` reloads colors,
 `f` and `b` cycle foreground and background, `o` rotates the bars,
 arrows change sensitivity.
 
-## Build
+## Install
 
-```bash
-cargo build --release
-./build-small.sh   # nightly build-std, plus a UPX-packed copy
+With Cargo:
+
+```sh
+cargo install omni-cava
 ```
 
-One dependency: `libc`.
+Homebrew:
 
-MIT.
+```sh
+brew install Zukioralian/tap/omni-cava
+```
+
+mise:
+
+```sh
+mise use -g github:Zukioralian/omni-cava
+```
+
+Ready-made archives are on the [releases page](https://github.com/Zukioralian/omni-cava/releases).
+
+From source:
+
+```sh
+git clone https://github.com/Zukioralian/omni-cava
+cd omni-cava
+cargo build --release
+```
+
