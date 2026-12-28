@@ -30,6 +30,18 @@ arrows change sensitivity.
 
 ## Install
 
+The install script asks how to install it, where to put it, and whether to add the `cava` alias:
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/Zukioralian/omni-cava/main/install.sh | sh
+```
+
+On Windows:
+
+```powershell
+irm https://raw.githubusercontent.com/Zukioralian/omni-cava/main/install.ps1 | iex
+```
+
 With Cargo:
 
 ```sh
