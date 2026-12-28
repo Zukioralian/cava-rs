@@ -27,13 +27,33 @@ omni-cava -p ~/.config/cava/config
 `f` и `b` листают цвет столбиков и фона, `o` поворачивает столбики,
 стрелки меняют чувствительность.
 
-## Сборка
+## Установка
 
-```bash
-cargo build --release
-./build-small.sh   # nightly build-std и копия, упакованная UPX
+Через Cargo:
+
+```sh
+cargo install omni-cava
 ```
 
-Зависимость одна: `libc`.
+Homebrew:
 
-MIT.
+```sh
+brew install Zukioralian/tap/omni-cava
+```
+
+mise:
+
+```sh
+mise use -g github:Zukioralian/omni-cava
+```
+
+Готовые архивы лежат на [странице релизов](https://github.com/Zukioralian/omni-cava/releases).
+
+Из исходников:
+
+```sh
+git clone https://github.com/Zukioralian/omni-cava
+cd omni-cava
+cargo build --release
+```
+
