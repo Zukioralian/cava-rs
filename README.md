@@ -1,3 +1,5 @@
+[Русский](README.ru.md)
+
 # omni-cava
 
 Audio visualizer bars in your terminal. A Rust rewrite of
