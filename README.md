@@ -2,6 +2,8 @@
 
 # omni-cava
 
+![omni-cava](docs/images/banner.svg)
+
 Audio visualizer bars in your terminal. A Rust rewrite of
 [cava](https://github.com/karlstav/cava) for the setup most people
 actually run: PipeWire or PulseAudio in, bars out, gradients,
