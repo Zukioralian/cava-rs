@@ -29,6 +29,18 @@ omni-cava -p ~/.config/cava/config
 
 ## Установка
 
+Скрипт установки спросит способ, папку и нужен ли алиас `cava`:
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/Zukioralian/omni-cava/main/install.sh | sh
+```
+
+На Windows:
+
+```powershell
+irm https://raw.githubusercontent.com/Zukioralian/omni-cava/main/install.ps1 | iex
+```
+
 Через Cargo:
 
 ```sh
