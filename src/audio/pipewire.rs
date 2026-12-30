@@ -84,12 +84,24 @@ struct Session<'a> {
     main: Handle,
     stream: Handle,
     sink: &'a Capture,
+    // The stream linked to a node (paused or streaming), and whether it
+    // ended in an error state rather than a clean stop.
+    ready: bool,
+    error: bool,
 }
 
 unsafe extern "C" fn state(user: Handle, old: i32, new: i32, _: Str) {
-    if new < 0 || (old > 0 && new == 0) {
-        unsafe {
-            let s = &*user.cast::<Session>();
+    unsafe {
+        let s = &mut *user.cast::<Session>();
+        // pw_stream_state: -1 error, 0 unconnected, 1 connecting,
+        // 2 paused, 3 streaming. Paused means linked but idle, which
+        // is normal for a passive sink monitor.
+        if new >= 2 {
+            s.ready = true;
+            s.sink.set_pw_ready();
+        }
+        if new < 0 || (old > 0 && new == 0) {
+            s.error = true;
             (s.api.pw_main_loop_quit)(s.main);
         }
     }
@@ -126,10 +138,10 @@ impl PipeWire {
     pub(super) fn init(&self) {
         unsafe { (self.pw_init)(ptr::null_mut(), ptr::null_mut()) };
     }
-    pub(super) fn record(&self, source: &CStr, sink: &Capture) {
+    pub(super) fn record(&self, source: &CStr, sink: &Capture) -> BackendResult {
         let name = source.to_bytes();
         let monitor = name.strip_suffix(b".monitor");
-        let target = CString::new(monitor.unwrap_or(name)).unwrap();
+        let target = CString::new(monitor.unwrap_or(name)).unwrap_or_default();
         let null = ptr::null_mut();
         let events = Events {
             version: 0,
@@ -139,17 +151,20 @@ impl PipeWire {
             process,
             drained: null,
         };
+        sink.reset_pw();
         // The session and event table remain alive until the stream is destroyed.
         unsafe {
             let main = (self.pw_main_loop_new)(null);
             if main.is_null() {
-                return;
+                return Err((false, "cannot create the PipeWire main loop".into()));
             }
             let mut session = Session {
                 api: self,
                 main,
                 stream: null,
                 sink,
+                ready: false,
+                error: false,
             };
             let props = (self.pw_properties_new)(
                 c"media.type".as_ptr(),
@@ -160,6 +175,13 @@ impl PipeWire {
                 c"512/48000".as_ptr(),
                 ptr::null::<c_char>(),
             );
+            let mut result = Err((
+                false,
+                format!(
+                    "cannot capture from '{}': stream setup failed",
+                    source.to_string_lossy()
+                ),
+            ));
             if !props.is_null() {
                 if monitor.is_some() || name == b"auto" {
                     (self.pw_properties_set)(
@@ -183,25 +205,53 @@ impl PipeWire {
                 if !stream.is_null() {
                     session.stream = stream;
                     // Input, any node, AUTOCONNECT | MAP_BUFFERS.
-                    if (self.pw_stream_connect)(
+                    let connected = (self.pw_stream_connect)(
                         session.stream,
                         0,
                         u32::MAX,
                         1 | 4,
                         &(&raw const FORMAT),
                         1,
-                    ) >= 0
-                    {
+                    );
+                    if connected < 0 {
+                        result = Err((
+                            false,
+                            format!(
+                                "cannot capture from '{}': pw_stream_connect failed ({connected})",
+                                source.to_string_lossy()
+                            ),
+                        ));
+                    } else {
                         sink.register_pw(main, self.pw_main_loop_quit as usize);
                         if !sink.stopped() {
                             (self.pw_main_loop_run)(main);
                         }
                         sink.unregister_pw();
+                        result = if sink.pw_timed_out() {
+                            Err((
+                                session.ready,
+                                format!(
+                                    "no capture stream from '{}' within 3 seconds; check the device name and that PipeWire is running",
+                                    source.to_string_lossy()
+                                ),
+                            ))
+                        } else if session.error && !sink.stopped() {
+                            Err((
+                                session.ready,
+                                format!(
+                                    "capture stream from '{}' failed; check the device name and that PipeWire is running",
+                                    source.to_string_lossy()
+                                ),
+                            ))
+                        } else {
+                            Ok(session.ready)
+                        };
                     }
                     (self.pw_stream_destroy)(stream);
                 }
             }
             (self.pw_main_loop_destroy)(main);
+            result
         }
     }
 }
