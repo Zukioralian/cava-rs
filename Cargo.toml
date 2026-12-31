@@ -1,10 +1,10 @@
 [package]
-name = "omni-cava"
-version = "0.2.0"
+name = "cava-rs"
+version = "0.2.1"
 edition = "2024"
 description = "Audio visualizer bars in your terminal, in Rust"
 license = "MIT"
-repository = "https://github.com/Zukioralian/omni-cava"
+repository = "https://github.com/Zukioralian/cava-rs"
 
 exclude = ["screenshots/**", "comparison*", "comparison/**"]
 
