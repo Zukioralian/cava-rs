@@ -197,7 +197,7 @@ impl PipeWire {
                 }
                 let stream = (self.pw_stream_new_simple)(
                     (self.pw_main_loop_get_loop)(main),
-                    c"omni-cava".as_ptr(),
+                    c"cava-rs".as_ptr(),
                     props,
                     &events,
                     (&raw mut session).cast(),

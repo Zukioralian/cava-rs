@@ -11,7 +11,7 @@ use std::{
     path::{Path, PathBuf},
 };
 
-const HELP: &str = "Usage: omni-cava [options]
+const HELP: &str = "Usage: cava-rs [options]
   -p, --config PATH     Read a CAVA terminal config
   -h, --help            Show help
   -v, --version         Print version
@@ -39,7 +39,7 @@ const HELP: &str = "Usage: omni-cava [options]
 Boolean flags also accept =true and =false, e.g. --peaks=false.
 Names for --method, --mode, --palette, --preset and --stereo ignore case.
 
-Config: $XDG_CONFIG_HOME/{omni-cava,cava}/config (default: ~/.config).
+Config: $XDG_CONFIG_HOME/{cava-rs,cava}/config (default: ~/.config).
 Keys: Up/Down sensitivity, Left/Right bar count, r reload config, c reload colors,
       f/b cycle foreground/background, o orientation, m mode, p palette,
       s stereo layout, k peaks, q or Ctrl+C quit.";
@@ -297,7 +297,7 @@ fn parse_args(
             }
             "-v" | "--version" => {
                 no_value(flag, &inline)?;
-                println!("omni-cava {}", env!("CARGO_PKG_VERSION"));
+                println!("cava-rs {}", env!("CARGO_PKG_VERSION"));
                 return Ok(None);
             }
             _ => return Err(format!("unknown argument {}; try --help", arg.to_string_lossy())),
@@ -462,7 +462,7 @@ impl Config {
         };
         let path = path.or_else(|| {
             config_dir().and_then(|dir| {
-                ["omni-cava/config", "cava/config"]
+                ["cava-rs/config", "cava/config"]
                     .map(|p| dir.join(p))
                     .into_iter()
                     .find(|p| p.is_file())
@@ -912,7 +912,7 @@ mod tests {
     }
     #[test]
     fn reload_keeps_cli_overrides() {
-        let path = std::env::temp_dir().join("omni-cava-reload-test.conf");
+        let path = std::env::temp_dir().join("cava-rs-reload-test.conf");
         fs::write(
             &path,
             "[input]\nmethod=fifo\nsource=/tmp/from-config.fifo\n",
@@ -1019,8 +1019,8 @@ mod tests {
 
     #[test]
     fn cli_non_utf8_paths_survive() {
-        let config = OsString::from_vec(b"/tmp/omni-cava-\xff.conf".to_vec());
-        let source = OsString::from_vec(b"/tmp/omni-cava-\xff.wav".to_vec());
+        let config = OsString::from_vec(b"/tmp/cava-rs-\xff.conf".to_vec());
+        let source = OsString::from_vec(b"/tmp/cava-rs-\xff.wav".to_vec());
         let (path, cli, _) = parse_args(vec![
             OsString::from("--config"),
             config.clone(),
@@ -1103,7 +1103,7 @@ mod tests {
     #[test]
     fn hot_reload_zero_to_one_and_cli_pin() {
         let path = std::env::temp_dir().join(format!(
-            "omni-cava-hot-reload-test-{}.conf",
+            "cava-rs-hot-reload-test-{}.conf",
             std::process::id()
         ));
         fs::write(&path, "[general]\nhot_reload=0\nbars=8\n").unwrap();

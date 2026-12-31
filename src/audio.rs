@@ -345,7 +345,7 @@ impl Pulse {
             let mut error = 0;
             let stream = (self.pa_simple_new)(
                 ptr::null(),
-                c"omni-cava".as_ptr(),
+                c"cava-rs".as_ptr(),
                 2,
                 device,
                 c"Spectrum".as_ptr(),
@@ -1074,7 +1074,7 @@ mod tests {
     }
     #[test]
     fn wav_file_loops_through_capture() {
-        let path = std::env::temp_dir().join("omni-cava-file-test.wav");
+        let path = std::env::temp_dir().join("cava-rs-file-test.wav");
         let frames = 4800usize;
         let mut wav = wav_header(1, 2, 48000, 16, frames as u32 * 4);
         for i in 0..frames {
@@ -1096,16 +1096,16 @@ mod tests {
     fn missing_file_and_fifo_are_errors() {
         let capture = Capture::start(
             "file".into(),
-            "/nonexistent/omni-cava-no-such.wav".into(),
+            "/nonexistent/cava-rs-no-such.wav".into(),
             48000,
             16,
         );
         let error = wait_error(&capture);
-        assert!(error.contains("omni-cava-no-such.wav"), "{error}");
+        assert!(error.contains("cava-rs-no-such.wav"), "{error}");
         assert!(capture.done());
         let capture = Capture::start(
             "fifo".into(),
-            "/nonexistent/omni-cava-no-such.fifo".into(),
+            "/nonexistent/cava-rs-no-such.fifo".into(),
             48000,
             16,
         );
@@ -1127,7 +1127,7 @@ mod tests {
         // in silence, and libasound must not print to stderr.
         let capture = Capture::start(
             "alsa".into(),
-            "omni_cava_no_such_device_xyz".into(),
+            "cava_rs_no_such_device_xyz".into(),
             48000,
             16,
         );
@@ -1217,7 +1217,7 @@ mod tests {
             );
         }
         // Through Capture, a broken WAV surfaces as a fatal error.
-        let path = std::env::temp_dir().join("omni-cava-broken-test.wav");
+        let path = std::env::temp_dir().join("cava-rs-broken-test.wav");
         std::fs::write(&path, b"RIFF\x24\x00\x00\x00WAVEfmt ").unwrap();
         let capture = Capture::start("file".into(), path.as_os_str().into(), 48000, 16);
         let error = wait_error(&capture);
@@ -1260,7 +1260,7 @@ mod tests {
     }
     #[test]
     fn stopped_fifo_reader_releases_the_fifo() {
-        let path = std::env::temp_dir().join("omni-cava-stop-test.fifo");
+        let path = std::env::temp_dir().join("cava-rs-stop-test.fifo");
         let _ = std::fs::remove_file(&path);
         let c = CString::new(path.to_str().unwrap()).unwrap();
         assert_eq!(unsafe { libc::mkfifo(c.as_ptr(), 0o600) }, 0);

@@ -57,7 +57,7 @@ impl Mode {
     }
 }
 
-// Named truecolor palettes, same names as omni-pipes. The gradient runs
+// Named truecolor palettes, same names as rustpipes. The gradient runs
 // along bar height, first stop at the base.
 pub fn palette(name: &str) -> Option<Vec<Rgb>> {
     let stops: &[[u8; 3]] = match name {

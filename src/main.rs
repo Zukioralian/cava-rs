@@ -120,7 +120,7 @@ fn report_reload_error(
     error: &str,
 ) {
     if *reported != Some(stamp) {
-        let _ = writeln!(io::stderr().lock(), "omni-cava: {error}");
+        let _ = writeln!(io::stderr().lock(), "cava-rs: {error}");
         *reported = Some(stamp);
     }
 }
@@ -450,7 +450,7 @@ fn main() -> ExitCode {
     }) {
         Ok(()) => ExitCode::SUCCESS,
         Err(e) => {
-            let _ = writeln!(io::stderr().lock(), "omni-cava: {e}");
+            let _ = writeln!(io::stderr().lock(), "cava-rs: {e}");
             ExitCode::FAILURE
         }
     }
@@ -475,7 +475,7 @@ mod tests {
     }
     #[test]
     fn raw_regular_file_is_truncated() {
-        let path = std::env::temp_dir().join("omni-cava-raw-test.txt");
+        let path = std::env::temp_dir().join("cava-rs-raw-test.txt");
         std::fs::write(&path, vec![b'X'; 100_000]).unwrap();
         let (mut file, keepalive) = open_raw(&path).unwrap();
         assert!(keepalive.is_none());
@@ -487,7 +487,7 @@ mod tests {
     #[test]
     fn raw_missing_target_becomes_regular_file() {
         let path = std::env::temp_dir().join(format!(
-            "omni-cava-raw-missing-{}.txt",
+            "cava-rs-raw-missing-{}.txt",
             std::process::id()
         ));
         let _ = std::fs::remove_file(&path);
@@ -505,7 +505,7 @@ mod tests {
     fn raw_existing_fifo_is_used_as_fifo() {
         use std::io::Read;
         let path = std::env::temp_dir().join(format!(
-            "omni-cava-raw-fifo-{}.fifo",
+            "cava-rs-raw-fifo-{}.fifo",
             std::process::id()
         ));
         let _ = std::fs::remove_file(&path);
@@ -525,7 +525,7 @@ mod tests {
     #[test]
     fn raw_non_utf8_target() {
         use std::os::unix::ffi::OsStringExt;
-        let mut name = format!("omni-cava-raw-{}-", std::process::id()).into_bytes();
+        let mut name = format!("cava-rs-raw-{}-", std::process::id()).into_bytes();
         name.extend_from_slice(b"\xff.txt");
         let name = std::ffi::OsString::from_vec(name);
         let path = std::env::temp_dir().join(name);
