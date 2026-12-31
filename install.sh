@@ -1,5 +1,5 @@
 #!/bin/sh
-# Installer for omni-cava by Zukioralian.
+# Installer for cava-rs by Zukioralian.
 # Installs from GitHub Releases, from source, or from crates.io.
 #
 #   ./install.sh                 interactive
@@ -11,9 +11,9 @@
 
 set -u
 
-PROJECT="omni-cava"
+PROJECT="cava-rs"
 ALIAS="cava"
-CRATE="omni-cava"
+CRATE="cava-rs"
 GITHUB_USER="Zukioralian"
 PREFIX="${HOME:-.}/.local/bin"
 PREFIX_SET=0
@@ -383,7 +383,7 @@ case ":$PATH:" in
                          '%s already mentions %s, leaving it alone.' "$_rc" "$PREFIX"
                 else
                     mkdir -p "$(dirname "$_rc")"
-                    printf '\n# omni-cava\n%s\n' "$_line" >> "$_rc"
+                    printf '\n# cava-rs\n%s\n' "$_line" >> "$_rc"
                     ok "$(msgf 'Дописал в %s, перезапусти шелл.' \
                                'Appended to %s, restart your shell.' "$_rc")"
                 fi

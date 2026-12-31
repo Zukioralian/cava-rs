@@ -24,13 +24,13 @@ jobs:
       - run: cargo zigbuild --release --target ${{ matrix.target }}
       - run: |
           mkdir -p dist
-          cp target/${{ matrix.target }}/release/omni-cava* dist/
-          tar -czf omni-cava-${{ matrix.target }}.tar.gz -C dist .
+          cp target/${{ matrix.target }}/release/cava-rs* dist/
+          tar -czf cava-rs-${{ matrix.target }}.tar.gz -C dist .
       - uses: actions/upload-artifact@v4
         with:
-          name: omni-cava-${{ matrix.target }}
-          path: omni-cava-${{ matrix.target }}.tar.gz
+          name: cava-rs-${{ matrix.target }}
+          path: cava-rs-${{ matrix.target }}.tar.gz
       - if: startsWith(github.ref, 'refs/tags/')
         uses: softprops/action-gh-release@v2
         with:
-          files: omni-cava-${{ matrix.target }}.tar.gz
+          files: cava-rs-${{ matrix.target }}.tar.gz

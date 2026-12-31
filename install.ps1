@@ -1,6 +1,6 @@
 <#
 .SYNOPSIS
-    Installer for omni-cava by Zukioralian (Windows).
+    Installer for cava-rs by Zukioralian (Windows).
 
 .EXAMPLE
     .\install.ps1                 # interactive
@@ -23,9 +23,9 @@ param(
 
 $ErrorActionPreference = 'Stop'
 
-$Project = 'omni-cava'
+$Project = 'cava-rs'
 $Alias = 'cava'
-$Crate = 'omni-cava'
+$Crate = 'cava-rs'
 $GitHubUser = 'Zukioralian'
 $Ru = ($env:LANG -like 'ru*') -or ((Get-Culture).Name -like 'ru*')
 
