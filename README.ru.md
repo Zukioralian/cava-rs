@@ -1,8 +1,8 @@
 [English](README.md)
 
-# omni-cava
+# cava-rs
 
-![omni-cava](docs/images/banner.svg)
+![cava-rs](docs/images/banner.svg)
 
 Полосы визуализатора звука в терминале. Рерайт
 [cava](https://github.com/karlstav/cava) на Rust под обычную
@@ -27,14 +27,14 @@ CPU при воспроизведении 1.75% против 3.97% у ориги
 ## Использование
 
 ```bash
-omni-cava                    # конфиг по умолчанию, q для выхода
-omni-cava -p ~/.config/cava/config
-omni-cava --preset neon      # зеркальные полосы, палитра neon, пики
-omni-cava --mode circle --palette ocean
-omni-cava --mode wave --stereo rows
-omni-cava --method file --source track.wav
-ffmpeg -v quiet -i track.mp3 -f s16le -ar 48000 -ac 2 - | omni-cava --method stdin
-omni-cava --method alsa --source default
+cava-rs                    # конфиг по умолчанию, q для выхода
+cava-rs -p ~/.config/cava/config
+cava-rs --preset neon      # зеркальные полосы, палитра neon, пики
+cava-rs --mode circle --palette ocean
+cava-rs --mode wave --stereo rows
+cava-rs --method file --source track.wav
+ffmpeg -v quiet -i track.mp3 -f s16le -ar 48000 -ac 2 - | cava-rs --method stdin
+cava-rs --method alsa --source default
 ```
 
 Режимы: `bars` шагами в восьмую блока, `blocks` целыми ячейками,
@@ -88,7 +88,7 @@ loopback-устройство, как и у оригинала.
 ## Конфиг
 
 Файл конфига это ваш существующий конфиг cava:
-`$XDG_CONFIG_HOME/{omni-cava,cava}/config` или путь из `-p`. Он
+`$XDG_CONFIG_HOME/{cava-rs,cava}/config` или путь из `-p`. Он
 перезагружается сам при изменении файла; `hot_reload = 0` в
 `[general]` это отключает, а возврат к `1` в файле срабатывает без
 перезапуска. Клавиша `r` работает всегда. Битая правка сохраняет
