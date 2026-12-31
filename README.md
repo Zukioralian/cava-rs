@@ -1,8 +1,8 @@
 [Русский](README.ru.md)
 
-# omni-cava
+# cava-rs
 
-![omni-cava](docs/images/banner.svg)
+![cava-rs](docs/images/banner.svg)
 
 Audio visualizer bars in your terminal. A Rust rewrite of
 [cava](https://github.com/karlstav/cava) for the setup most people
@@ -27,14 +27,14 @@ Pulse-only or ALSA-only system still runs the same binary.
 ## Usage
 
 ```bash
-omni-cava                    # default config, q to quit
-omni-cava -p ~/.config/cava/config
-omni-cava --preset neon      # mirrored bars, neon palette, peaks
-omni-cava --mode circle --palette ocean
-omni-cava --mode wave --stereo rows
-omni-cava --method file --source track.wav
-ffmpeg -v quiet -i track.mp3 -f s16le -ar 48000 -ac 2 - | omni-cava --method stdin
-omni-cava --method alsa --source default
+cava-rs                    # default config, q to quit
+cava-rs -p ~/.config/cava/config
+cava-rs --preset neon      # mirrored bars, neon palette, peaks
+cava-rs --mode circle --palette ocean
+cava-rs --mode wave --stereo rows
+cava-rs --method file --source track.wav
+ffmpeg -v quiet -i track.mp3 -f s16le -ar 48000 -ac 2 - | cava-rs --method stdin
+cava-rs --method alsa --source default
 ```
 
 Modes: `bars` with eighth-block steps, `blocks` with whole cells,
@@ -90,7 +90,7 @@ silence; `auto` tries the next backend.
 ## Config
 
 The config file is the cava config you already have:
-`$XDG_CONFIG_HOME/{omni-cava,cava}/config`, or the path from `-p`.
+`$XDG_CONFIG_HOME/{cava-rs,cava}/config`, or the path from `-p`.
 It reloads by itself when the file changes; `hot_reload = 0` in
 `[general]` turns that off, and turning it back to `1` in the file
 takes effect without a restart. The `r` key always works. A broken
