@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.2.1 - 2026-12-31
+
+The project has a new name: cava-rs, formerly omni-cava. The
+package, the binary, and the repository all use the new name now.
+The config search moved with it, to
+`$XDG_CONFIG_HOME/{cava-rs,cava}/config`. A config in the old
+`omni-cava` directory is not read anymore, move it over by hand or
+keep it in the `cava` directory, which still works. Flags, inputs,
+and the config format work as before.
+
 ## 0.2.0
 
 - Bar modes: bars, blocks, dots, wave, mirror and circle, with the
